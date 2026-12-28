@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyASR — тестовая страница</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 20% -10%, #1e3a8a55, transparent), #080c17; color: #e5edff; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.01em; }
+  .sub { color: #9fb0cf; margin: 0 0 22px; }
+  .player-wrap { border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 70px #0009; border: 1px solid #ffffff1a; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
+  button, a.btn { border: 1px solid #334155; background: #172033; color: #e5edff; border-radius: 10px; padding: 9px 14px; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+  button:hover, a.btn:hover { background: #22314d; }
+  .steps { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .steps li { background: #0f172acc; border: 1px solid #ffffff14; border-radius: 12px; padding: 14px 16px; color: #c7d4ea; font-size: 14px; }
+  .steps b { display: block; color: #93c5fd; margin-bottom: 4px; }
+  kbd { background: #1e293b; border: 1px solid #475569; border-radius: 6px; padding: 1px 7px; font-size: 12px; }
+  .note { margin-top: 18px; color: #8b9bb8; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Тестовая страница TinyASR</h1>
+  <p class="sub">На этой странице есть видео с русской речью и паузами по 3 секунды — удобно проверить субтитры, авто-скрытие и настройки.</p>
+
+  <div class="player-wrap" id="wrap">
+    <video id="video" controls preload="metadata" src="assets/sample-ru.mp4"></video>
+  </div>
+
+  <div class="row">
+    <button id="play" type="button">▶ Воспроизвести</button>
+    <button id="fs" type="button">⛶ Полный экран плеера</button>
+    <button id="fs-video" type="button">⛶ Полный экран video</button>
+    <a class="btn" href="../README.md">README расширения</a>
+  </div>
+
+  <ul class="steps">
+    <li><b>1. Загрузите расширение</b>Откройте <code>chrome://extensions</code>, включите «Режим разработчика» и выберите «Загрузить распакованное расширение» → папку <code>subtitles-ext</code>.</li>
+    <li><b>2. Включите субтитры</b>Нажмите на иконку TinyASR на панели браузера или <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. Модель (~33 МБ) загрузится из ресурсов расширения один раз при первом запуске.</li>
+    <li><b>3. Запустите видео</b>Через пару секунд после начала речи появятся русские субтитры. Предыдущая фраза остаётся первой строкой, текущая — второй; после паузы 3 секунды плашка исчезнет.</li>
+    <li><b>4. Настройте виджет</b>Наведите на плашку и нажмите ⚙: шрифт, размер, цвет, прозрачность, ширина, скругление и задержка скрытия. Плашку можно перетаскивать мышью.</li>
+  </ul>
+
+  <p class="note">Если вкладка была открыта до установки расширения, после нажатия на иконку оно само внедрит content script в текущую страницу. Для теста полного экрана используйте кнопку «Полный экран плеера»: виджет должен остаться поверх видео.</p>
+</main>
+<script>
+  const video = document.getElementById('video');
+  document.getElementById('play').addEventListener('click', () => {
+    if (video.paused) video.play().catch(err => console.warn(err));
+    else video.pause();
+  });
+  video.addEventListener('play', () => { document.getElementById('play').textContent = '⏸ Пауза'; });
+  video.addEventListener('pause', () => { document.getElementById('play').textContent = '▶ Воспроизвести'; });
+  document.getElementById('fs').addEventListener('click', () => {
+    const wrap = document.getElementById('wrap');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else wrap.requestFullscreen();
+  });
+  document.getElementById('fs-video').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else video.requestFullscreen();
+  });
+</script>
+</body>
+</html>

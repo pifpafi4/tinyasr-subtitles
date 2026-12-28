@@ -1,0 +1,19 @@
+# Зависимости
+node_modules/
+
+# Итоговые сборки расширения (создаются scripts/build-*.mjs)
+output/
+dist/
+*.zip
+
+# Кэш моделей tinyasr (скачиваются скриптами сборки из репозитория tinyasr)
+models/*.gz
+models/*.tzf
+models/*.part
+
+# Временные файлы и секреты
+*.log
+*.tmp
+.env
+.DS_Store
+Thumbs.db
